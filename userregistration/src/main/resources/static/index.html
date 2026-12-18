@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f5f7fb">
+	<title>Welcome back | User Portal</title>
+	<style>
+		:root {
+			font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+			color: #17243b;
+			background: #f5f7fb;
+			font-synthesis: none;
+			text-rendering: optimizeLegibility;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			--primary: #4f46e5;
+			--primary-dark: #4338ca;
+			--muted: #667085;
+			--border: #e4e7ec;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-height: 100vh;
+			margin: 0;
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			background:
+				radial-gradient(ellipse at 12% 10%, rgba(99, 102, 241, .11), transparent 34rem),
+				radial-gradient(ellipse at 90% 90%, rgba(14, 165, 233, .09), transparent 32rem),
+				#f5f7fb;
+		}
+
+		button, input { font: inherit; }
+		button { cursor: pointer; }
+
+		.login-card {
+			width: min(100%, 440px);
+			padding: 42px;
+			border: 1px solid rgba(228, 231, 236, .9);
+			border-radius: 20px;
+			background: rgba(255, 255, 255, .96);
+			box-shadow: 0 24px 70px rgba(28, 39, 70, .09), 0 3px 10px rgba(28, 39, 70, .04);
+		}
+
+		.brand-mark {
+			width: fit-content;
+			min-width: 48px;
+			height: 48px;
+			display: grid;
+			place-items: center;
+			margin-bottom: 28px;
+			padding: 0 14px;
+			border-radius: 12px;
+			color: #fff;
+			background: linear-gradient(135deg, #6366f1, #4338ca);
+			box-shadow: 0 8px 18px rgba(79, 70, 229, .24);
+			font-size: .9rem;
+			font-weight: 700;
+			letter-spacing: .01em;
+			white-space: nowrap;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: 1.8rem;
+			letter-spacing: -.04em;
+		}
+
+		.subtitle {
+			margin: 9px 0 28px;
+			color: var(--muted);
+			font-size: .96rem;
+			line-height: 1.6;
+		}
+
+		.field { margin-bottom: 19px; }
+
+		label {
+			display: block;
+			margin-bottom: 8px;
+			font-size: .88rem;
+			font-weight: 600;
+		}
+
+		input {
+			width: 100%;
+			height: 48px;
+			padding: 0 14px;
+			border: 1px solid #d0d5dd;
+			border-radius: 9px;
+			outline: none;
+			color: #17243b;
+			background: #fff;
+			transition: border-color .16s, box-shadow .16s;
+		}
+
+		input::placeholder { color: #98a2b3; }
+		input:focus {
+			border-color: #818cf8;
+			box-shadow: 0 0 0 4px rgba(99, 102, 241, .13);
+		}
+
+		.primary-button, .secondary-button {
+			min-height: 48px;
+			border-radius: 9px;
+			font-weight: 650;
+			transition: background .16s, transform .16s, box-shadow .16s;
+		}
+
+		.primary-button {
+			width: 100%;
+			margin-top: 5px;
+			border: 0;
+			color: #fff;
+			background: var(--primary);
+			box-shadow: 0 5px 12px rgba(79, 70, 229, .18);
+		}
+
+		.primary-button:hover { background: var(--primary-dark); }
+		.primary-button:active, .secondary-button:active { transform: translateY(1px); }
+		button:disabled { cursor: wait; opacity: .7; }
+
+		.signup-prompt {
+			margin: 25px 0 12px;
+			color: var(--muted);
+			text-align: center;
+			font-size: .9rem;
+		}
+
+		.secondary-button {
+			width: 100%;
+			border: 1px solid #d0d5dd;
+			color: #344054;
+			background: #fff;
+		}
+
+		.secondary-button:hover {
+			border-color: #a5b4fc;
+			color: var(--primary-dark);
+			background: #f8f8ff;
+		}
+
+		.modal-backdrop {
+			position: fixed;
+			inset: 0;
+			z-index: 5;
+			display: grid;
+			place-items: center;
+			padding: 20px;
+			background: rgba(16, 24, 40, .52);
+			backdrop-filter: blur(4px);
+		}
+
+		.modal-backdrop[hidden] { display: none; }
+
+		.modal {
+			width: min(100%, 460px);
+			padding: 30px;
+			border: 1px solid rgba(255, 255, 255, .6);
+			border-radius: 16px;
+			background: #fff;
+			box-shadow: 0 24px 80px rgba(16, 24, 40, .24);
+			animation: appear .18s ease-out;
+		}
+
+		@keyframes appear {
+			from { opacity: 0; transform: translateY(8px) scale(.99); }
+			to { opacity: 1; transform: translateY(0) scale(1); }
+		}
+
+		.modal-heading {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 22px;
+		}
+
+		.modal-heading h2 {
+			margin: 0;
+			font-size: 1.35rem;
+			letter-spacing: -.025em;
+		}
+
+		.modal-heading p {
+			margin: 7px 0 0;
+			color: var(--muted);
+			font-size: .9rem;
+		}
+
+		.close-button {
+			width: 34px;
+			height: 34px;
+			flex: 0 0 auto;
+			border: 0;
+			border-radius: 8px;
+			color: #667085;
+			background: transparent;
+			font-size: 1.4rem;
+			line-height: 1;
+		}
+
+		.close-button:hover { color: #17243b; background: #f2f4f7; }
+
+		.toast-region {
+			position: fixed;
+			top: 20px;
+			right: 20px;
+			z-index: 10;
+			display: grid;
+			gap: 10px;
+			width: min(390px, calc(100vw - 40px));
+		}
+
+		.toast {
+			padding: 15px 17px;
+			border: 1px solid #d0d5dd;
+			border-left: 4px solid var(--primary);
+			border-radius: 10px;
+			color: #344054;
+			background: #fff;
+			box-shadow: 0 12px 32px rgba(16, 24, 40, .14);
+			animation: appear .18s ease-out;
+		}
+
+		.toast.error { border-left-color: #e5484d; }
+		.toast.success { border-left-color: #12a36d; }
+
+		@media (max-width: 520px) {
+			body { padding: 16px; }
+			.login-card { padding: 30px 24px; }
+			.modal { padding: 24px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+		}
+	</style>
+</head>
+<body>
+	<main class="login-card">
+		<div class="brand-mark">Flezi2 App</div>
+		<h1>Welcome back</h1>
+		<p class="subtitle">Sign in to your account to continue.</p>
+
+		<form id="login-form">
+			<div class="field">
+				<label for="login-email">Email address</label>
+				<input id="login-email" name="email" type="email" autocomplete="email"
+						placeholder="you@example.com" required maxlength="254">
+			</div>
+			<div class="field">
+				<label for="login-password">Password</label>
+				<input id="login-password" name="password" type="password"
+						autocomplete="current-password" placeholder="Enter your password" required>
+			</div>
+			<button class="primary-button" type="submit">Sign in</button>
+		</form>
+
+		<p class="signup-prompt">Not a user?</p>
+		<button class="secondary-button" id="open-registration" type="button">Create an account</button>
+	</main>
+
+	<div class="modal-backdrop" id="registration-backdrop" hidden>
+		<section class="modal" role="dialog" aria-modal="true" aria-labelledby="registration-title">
+			<div class="modal-heading">
+				<div>
+					<h2 id="registration-title">Create your account</h2>
+					<p>Enter your email and choose a password.</p>
+				</div>
+				<button class="close-button" id="close-registration" type="button"
+						aria-label="Close registration">&times;</button>
+			</div>
+			<form id="registration-form">
+				<div class="field">
+					<label for="registration-email">Email address</label>
+					<input id="registration-email" name="email" type="email" autocomplete="email"
+							placeholder="you@example.com" required maxlength="254">
+				</div>
+				<div class="field">
+					<label for="registration-password">Password</label>
+					<input id="registration-password" name="password" type="password"
+							autocomplete="new-password" placeholder="At least 8 letters and numbers"
+							required minlength="8">
+				</div>
+				<button class="primary-button" type="submit">Create account</button>
+			</form>
+		</section>
+	</div>
+	<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+	<script>
+		const loginForm = document.getElementById("login-form");
+		const registrationForm = document.getElementById("registration-form");
+		const backdrop = document.getElementById("registration-backdrop");
+		const toastRegion = document.getElementById("toast-region");
+
+		function showToast(message, type) {
+			const toast = document.createElement("div");
+			toast.className = `toast ${type}`;
+			toast.setAttribute("role", "status");
+			toast.textContent = message;
+			toastRegion.append(toast);
+			window.setTimeout(() => toast.remove(), 5000);
+		}
+
+		async function responseMessage(response) {
+			const text = await response.text();
+			if (!text) return `Request failed (${response.status}).`;
+			try {
+				const parsed = JSON.parse(text);
+				if (typeof parsed === "string") return parsed;
+				return parsed.message || parsed.error || text;
+			} catch {
+				return text;
+			}
+		}
+
+		function setBusy(form, busy, label) {
+			const button = form.querySelector('button[type="submit"]');
+			if (busy) {
+				button.dataset.originalText = button.textContent;
+				button.textContent = label;
+			} else if (button.dataset.originalText) {
+				button.textContent = button.dataset.originalText;
+				delete button.dataset.originalText;
+			}
+			button.disabled = busy;
+		}
+
+		function openRegistration() {
+			backdrop.hidden = false;
+			document.getElementById("registration-email").focus();
+		}
+
+		function closeRegistration() {
+			backdrop.hidden = true;
+			document.getElementById("open-registration").focus();
+		}
+
+		document.getElementById("open-registration").addEventListener("click", openRegistration);
+		document.getElementById("close-registration").addEventListener("click", closeRegistration);
+		backdrop.addEventListener("click", event => {
+			if (event.target === backdrop) closeRegistration();
+		});
+		document.addEventListener("keydown", event => {
+			if (event.key === "Escape" && !backdrop.hidden) closeRegistration();
+		});
+
+		loginForm.addEventListener("submit", async event => {
+			event.preventDefault();
+			setBusy(loginForm, true, "Signing in…");
+			try {
+				const response = await fetch("/login", {
+					method: "POST",
+					headers: { "Content-Type": "application/json", "Accept": "application/json, text/plain" },
+					credentials: "same-origin",
+					body: JSON.stringify({
+						email: loginForm.elements.email.value,
+						password: loginForm.elements.password.value
+					})
+				});
+				if (!response.ok) {
+					showToast(await responseMessage(response), "error");
+					return;
+				}
+				window.location.assign("/home");
+			} catch {
+				showToast("Unable to reach the server. Please try again.", "error");
+			} finally {
+				setBusy(loginForm, false);
+			}
+		});
+
+		registrationForm.addEventListener("submit", async event => {
+			event.preventDefault();
+			setBusy(registrationForm, true, "Creating account…");
+			try {
+				const email = registrationForm.elements.email.value.trim();
+				const response = await fetch("/register", {
+					method: "POST",
+					headers: { "Content-Type": "application/json", "Accept": "application/json, text/plain" },
+					credentials: "same-origin",
+					body: JSON.stringify({
+						email,
+						password: registrationForm.elements.password.value
+					})
+				});
+				if (!response.ok) {
+					showToast(await responseMessage(response), "error");
+					return;
+				}
+				registrationForm.reset();
+				closeRegistration();
+				loginForm.elements.email.value = email;
+				loginForm.elements.password.focus();
+				showToast("Account created. You can sign in now.", "success");
+			} catch {
+				showToast("Unable to reach the server. Please try again.", "error");
+			} finally {
+				setBusy(registrationForm, false);
+			}
+		});
+	</script>
+</body>
+</html>

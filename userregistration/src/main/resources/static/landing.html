@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome</title>
+	<style>
+		:root {
+			font-family: "Segoe UI", Arial, sans-serif;
+			color: #17324d;
+			background: #eef4fa;
+		}
+
+		body {
+			min-height: 100vh;
+			margin: 0;
+			display: grid;
+			place-items: center;
+		}
+
+		main {
+			width: min(90%, 620px);
+			box-sizing: border-box;
+			padding: 3rem 2rem;
+			text-align: center;
+			background: #fff;
+			border: 1px solid #dce7f1;
+			border-radius: 20px;
+			box-shadow: 0 18px 50px rgba(32, 71, 108, 0.12);
+		}
+
+		h1 {
+			margin: 0;
+			color: #176b87;
+			font-size: clamp(1.35rem, 4vw, 2rem);
+			line-height: 1.4;
+		}
+
+		p {
+			margin: 1rem 0 0;
+			color: #60758a;
+			font-size: 0.95rem;
+			overflow-wrap: anywhere;
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>IF YOU CAN SEE THIS, YOU ARE LOGGED IN SUCCESSFULLY.</h1>
+		<p>Email: {{email}}</p>
+	</main>
+</body>
+</html>
